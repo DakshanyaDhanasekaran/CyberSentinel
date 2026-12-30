@@ -28,6 +28,11 @@ class SequenceRule(CorrelationRule):
             raise ValueError("Steps must be a list of at least two event types")
         self._steps = tuple(s.strip() for s in value)
 
+    @property
+    def default_severity(self):
+        # a full attack sequence (guess, get in, escalate) is more serious
+        return "Critical"
+
     def _matches(self, ordered_events):
         steps = self._steps
         window = timedelta(seconds=self._window_seconds)

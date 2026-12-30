@@ -69,6 +69,11 @@ class CorrelationRule(ABC):
     def active(self, value):
         self._active = check_bool(value, "Active")
 
+    @property
+    def default_severity(self):
+        """How serious an incident from this rule is. A child class can override it."""
+        return "High"
+
     def evaluate(self, events):
         """Does this stream of SecurityEvents match the rule? Returns True or False.
 

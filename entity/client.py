@@ -1,3 +1,6 @@
+from entity.validation import check_id, check_text
+
+
 class Client:
     """One customer company (a row of the Client table). No database code here."""
 
@@ -15,9 +18,7 @@ class Client:
 
     @client_id.setter
     def client_id(self, value):
-        if not isinstance(value, int) or value < 0:
-            raise ValueError("ClientID must be a whole number, zero or more")
-        self._client_id = value
+        self._client_id = check_id(value, "ClientID")
 
     @property
     def company_name(self):
@@ -25,11 +26,7 @@ class Client:
 
     @company_name.setter
     def company_name(self, value):
-        if not isinstance(value, str) or not value.strip():
-            raise ValueError("CompanyName cannot be empty")
-        if len(value) > 100:
-            raise ValueError("CompanyName cannot be longer than 100 characters")
-        self._company_name = value.strip()
+        self._company_name = check_text(value, "CompanyName", 100)
 
     def __str__(self):
         return f"Client {self._client_id}: {self._company_name}"
